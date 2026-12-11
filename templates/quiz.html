@@ -1,342 +1,70 @@
-
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>My Learning Adventure</title>
-
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Learning Adventure | AI Study Mentor</title>
 <style>
-* { box-sizing: border-box; }
-
-body {
-    margin: 0;
-    font-family: "Trebuchet MS", Arial, sans-serif;
-    background: linear-gradient(135deg,#b8e9ff,#fff1b8,#d9f7d6);
-    color: #30445c;
-    text-align: center;
-    min-height: 100vh;
-}
-
-header { padding: 25px 12px 10px; }
-
-h1 { color: #176b87; font-size: 32px; }
-
-.container {
-    max-width: 1050px;
-    margin: 20px auto;
-    padding: 15px;
-}
-
-.grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit,minmax(135px,1fr));
-    gap: 16px;
-}
-
-.card {
-    background: white;
-    border-radius: 22px;
-    padding: 20px 10px;
-    cursor: pointer;
-    border: 3px solid white;
-    box-shadow: 0 5px 12px #7896a533;
-    transition: .2s;
-}
-
-.card:hover {
-    transform: translateY(-5px);
-    border-color: #ffc857;
-}
-
-.emoji { font-size: 40px; display: block; }
-
-.card h3 { color: #176b87; margin: 10px 0 5px; }
-
-#subjectPage, #topicPage { display: none; }
-
-.panel {
-    background: white;
-    border-radius: 24px;
-    padding: 25px;
-    margin-top: 20px;
-}
-
-button {
-    background: #ffbd45;
-    border: none;
-    padding: 12px 22px;
-    border-radius: 14px;
-    font-size: 16px;
-    font-weight: bold;
-    cursor: pointer;
-    margin: 10px;
-}
-
-.back { background: #d8efff; }
-
-footer { padding: 25px; }
-</style>
-</head>
-
-<body>
-
-<header>
-    <h1>🌈 My Learning Adventure 🌈</h1>
-    <p>Learn • Play • Explore • Grow</p>
-</header>
-
-<div class="container">
-
-    <section id="classPage">
-        <h2>🎒 Choose Your Class</h2>
-        <div class="grid" id="classList"></div>
-    </section>
-
-    <section id="subjectPage">
-        <div class="panel">
-            <h2 id="classHeading"></h2>
-            <h3>📚 Choose Your Subject</h3>
-            <div class="grid" id="subjectList"></div>
-            <button class="back" onclick="showClasses()">⬅ Back to Classes</button>
-        </div>
-    </section>
-
-    <section id="topicPage">
-        <div class="panel">
-            <h2 id="subjectHeading"></h2>
-            <h3>⭐ Choose What You Want to Learn</h3>
-            <div class="grid" id="topicList"></div>
-            <button class="back" onclick="showSubjects()">⬅ Back to Subjects</button>
-        </div>
-    </section>
-
-</div>
-<section id="lessonPage" style="display:none;">
-    <div class="panel">
-        <h2 id="lessonTitle"></h2>
-
-        <div id="lessonContent"></div>
-
-        <button class="back" onclick="backToTopics()">
-            ⬅ Back to Topics
-        </button>
-    </div>
-</section>
-<footer>⭐ Every Child Can Learn and Shine! ⭐</footer>
-
+*{box-sizing:border-box}body{margin:0;font-family:"Trebuchet MS",Arial,sans-serif;background:linear-gradient(135deg,#b8e9ff,#fff1b8,#d9f7d6);color:#30445c;min-height:100vh;text-align:center}
+header{padding:22px 12px 8px}h1{color:#176b87;font-size:clamp(27px,4vw,36px)}.container{max-width:1100px;margin:15px auto;padding:15px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:14px}
+.card{background:white;border-radius:20px;padding:18px 10px;cursor:pointer;border:3px solid white;box-shadow:0 5px 12px #7896a533;transition:.2s}.card:hover{transform:translateY(-4px);border-color:#ffc857}.emoji{font-size:39px;display:block}.card h3{color:#176b87;margin:9px 0 5px}
+.panel{background:white;border-radius:22px;padding:22px;margin:18px auto;box-shadow:0 5px 16px #7896a522}.hidden{display:none!important}button,.btn{background:#ffbd45;border:0;padding:11px 18px;border-radius:13px;font-size:15px;font-weight:bold;cursor:pointer;margin:7px;text-decoration:none;color:#30445c}.back{background:#d8efff}.lesson-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin:15px 0}.lesson-card{background:#fff5dc;border-radius:15px;padding:15px}.lesson-card .big{font-size:42px}.lesson-card p{line-height:1.5}.lesson-text{text-align:left;max-width:800px;margin:auto;line-height:1.7}.lesson-text li{margin:7px 0}
+input,textarea{width:100%;padding:12px;border:1px solid #b9d6e5;border-radius:10px;font:inherit}textarea{min-height:100px;resize:vertical}.note-item{background:#f2fbff;padding:12px;border-radius:12px;text-align:left;margin:10px 0}.note-item button{float:right;background:#ffd9dc}
+#subjectPage,#topicPage,#lessonPage{display:none}
+@media(max-width:600px){.panel{padding:15px}.container{padding:10px}}
+</style></head><body>
+<header><h1>🌈 My Learning Adventure 🌈</h1><p>Learn • Play • Explore • Grow</p><a class="btn back" href="/">← Home</a></header>
+<main class="container">
+<section id="classPage"><h2>🎒 Choose Your Class</h2><div class="grid" id="classList"></div></section>
+<section id="subjectPage" class="panel"><h2 id="classHeading"></h2><h3>📚 Choose Your Subject</h3><div class="grid" id="subjectList"></div><button class="back" onclick="showClasses()">⬅ Back to Classes</button></section>
+<section id="topicPage" class="panel"><h2 id="subjectHeading"></h2><h3>⭐ Choose a Topic</h3><div class="grid" id="topicList"></div><button class="back" onclick="showSubjects()">⬅ Back to Subjects</button></section>
+<section id="lessonPage" class="panel"><h2 id="lessonTitle"></h2><div id="lessonContent"></div><button class="back" onclick="backToTopics()">⬅ Back to Topics</button></section>
+<section class="panel" id="notes"><h2>📒 My Study Notes</h2><p>Notes are saved only in this browser on this device.</p><input id="noteTitle" placeholder="Note title"><br><br><textarea id="noteBody" placeholder="Write what you learned..."></textarea><button onclick="saveNote()">Save Note</button><div id="noteList"></div></section>
+<section class="panel" id="progress"><h2>🏆 My Quiz Progress</h2><p id="progressText">Your quiz results will appear here after you complete a quiz.</p><a class="btn" href="/quiz">Go to Quiz Arena</a></section>
+</main><footer>⭐ Every Child Can Learn and Shine! ⭐</footer>
 <script>
-    const alphabetLessons = [
-    ["A", "Apple", "🍎"], ["B", "Ball", "⚽"],
-    ["C", "Cat", "🐱"], ["D", "Dog", "🐶"],
-    ["E", "Elephant", "🐘"], ["F", "Fish", "🐟"],
-    ["G", "Grapes", "🍇"], ["H", "House", "🏠"],
-    ["I", "Ice Cream", "🍦"], ["J", "Jug", "🫗"],
-    ["K", "Kite", "🪁"], ["L", "Lion", "🦁"],
-    ["M", "Mango", "🥭"], ["N", "Nest", "🪺"],
-    ["O", "Orange", "🍊"], ["P", "Parrot", "🦜"],
-    ["Q", "Queen", "👑"], ["R", "Rabbit", "🐰"],
-    ["S", "Sun", "☀️"], ["T", "Tiger", "🐯"],
-    ["U", "Umbrella", "☂️"], ["V", "Van", "🚐"],
-    ["W", "Watch", "⌚"], ["X", "Xylophone", "🎼"],
-    ["Y", "Yak", "🐂"], ["Z", "Zebra", "🦓"]
-];
-const classNames = [
-    "Nursery","LKG","UKG","Class 1","Class 2",
-    "Class 3","Class 4","Class 5","Class 6","Class 7"
-];
-
-const emojis = ["🧸","🎈","🦋","🐰","🐼","🦁","🐬","🦄","🚀","🌍"];
-
-const subjectData = {
-    "Nursery": {
-        "ABC & English":["Alphabet A-Z","Picture Words","Simple Words"],
-        "Hindi":["स्वर","व्यंजन","चित्र पहचान"],
-        "Numbers":["Counting 1-20","Number Recognition","Shapes"],
-        "Colours & Shapes":["Colours","Basic Shapes","Object Matching"]
-    },
-    "LKG": {
-        "English":["Capital Letters","Small Letters","Phonics"],
-        "Hindi":["स्वर और व्यंजन","दो अक्षर वाले शब्द"],
-        "Maths":["Counting 1-50","Addition Basics","Shapes"],
-        "EVS":["My Family","Animals","Plants"]
-    },
-    "UKG": {
-        "English":["Phonics","Three Letter Words","Simple Sentences"],
-        "Hindi":["मात्राएँ","शब्द निर्माण","सरल वाक्य"],
-        "Maths":["Counting 1-100","Addition","Subtraction"],
-        "EVS":["Our Body","Food","Transport"]
-    },
-    "Class 1": {
-        "English":["Alphabet and Words","Sentences","Reading"],
-        "Hindi":["वर्णमाला","मात्राएँ","शब्द"],
-        "Mathematics":["Numbers","Addition","Subtraction","Shapes"],
-        "EVS":["My Family","My School","Plants and Animals"],
-        "GK":["India","Our World","General Awareness"]
-    },
-    "Class 2": {
-        "English":["Grammar Basics","Reading","Writing"],
-        "Hindi":["संज्ञा","विलोम शब्द","पठन"],
-        "Mathematics":["Place Value","Addition","Subtraction","Tables"],
-        "EVS":["Our Environment","Food","Water"],
-        "GK":["India","Famous People","Current Awareness"]
-    },
-    "Class 3": {
-        "English":["Grammar","Comprehension","Vocabulary"],
-        "Hindi":["व्याकरण","संज्ञा","सर्वनाम"],
-        "Mathematics":["Multiplication","Division","Fractions"],
-        "EVS":["Plants","Animals","Our Surroundings"],
-        "Computer":["Parts of Computer","Input and Output"],
-        "GK":["India","World","Sports"]
-    },
-    "Class 4": {
-        "English":["Grammar","Comprehension","Writing"],
-        "Hindi":["व्याकरण","विशेषण","क्रिया"],
-        "Mathematics":["Large Numbers","Factors","Geometry"],
-        "EVS":["Our Environment","Human Body","Resources"],
-        "Computer":["Computer Basics","Keyboard","Internet"],
-        "GK":["Science Facts","India","World"]
-    },
-    "Class 5": {
-        "English":["Grammar","Reading","Creative Writing"],
-        "Hindi":["व्याकरण","काल","वाक्य"],
-        "Mathematics":["Fractions","Decimals","Measurement"],
-        "EVS":["Plants and Animals","Health","Environment"],
-        "Computer":["Operating System Basics","Internet","Coding Basics"],
-        "GK":["India","World","Science"]
-    },
-    "Class 6": {
-        "English":["Grammar","Literature","Writing"],
-        "Hindi":["व्याकरण","वसंत","लेखन"],
-        "Mathematics":["Integers","Fractions","Algebra","Geometry"],
-        "Science":["Food","Materials","Living Organisms","Motion"],
-        "Social Science":["History","Geography","Civics"],
-        "Sanskrit":["शब्द परिचय","सरल वाक्य"],
-        "Computer":["Computer Fundamentals","Internet","Programming Basics"]
-    },
-    "Class 7": {
-        "English":["Grammar","Literature","Writing"],
-        "Hindi":["व्याकरण","वसंत","लेखन"],
-        "Mathematics":["Rational Numbers","Algebra","Geometry","Data Handling"],
-        "Science":["Nutrition","Heat","Motion","Electric Current"],
-        "Social Science":["History","Geography","Civics"],
-        "Sanskrit":["व्याकरण","शब्द रूप","सरल अनुवाद"],
-        "Computer":["Computer Networks","HTML Basics","Programming"]
-    }
+const classNames=["Nursery","LKG","UKG","Class 1","Class 2","Class 3","Class 4","Class 5","Class 6","Class 7"];
+const classEmojis=["🧸","🎈","🦋","🐰","🐼","🦁","🐬","🦄","🚀","🌍"];
+const subjects={
+"Nursery":{"ABC & English":["Alphabet A-Z","Picture Words","Simple Words"],"Hindi":["स्वर","व्यंजन","चित्र पहचान"],"Numbers":["Counting 1-20","Number Recognition","Shapes"],"Colours & Shapes":["Colours","Basic Shapes","Object Matching"]},
+"LKG":{"English":["Capital Letters","Small Letters","Phonics"],"Hindi":["स्वर और व्यंजन","दो अक्षर वाले शब्द"],"Maths":["Counting 1-50","Addition Basics","Shapes"],"EVS":["My Family","Animals","Plants"]},
+"UKG":{"English":["Phonics","Three Letter Words","Simple Sentences"],"Hindi":["मात्राएँ","शब्द निर्माण","सरल वाक्य"],"Maths":["Counting 1-100","Addition","Subtraction"],"EVS":["Our Body","Food","Transport"]},
+"Class 1":{"English":["Alphabet and Words","Sentences","Reading"],"Hindi":["वर्णमाला","मात्राएँ","शब्द"],"Mathematics":["Numbers","Addition","Subtraction","Shapes"],"EVS":["My Family","My School","Plants and Animals"],"GK":["India","Our World","General Awareness"]},
+"Class 2":{"English":["Grammar Basics","Reading","Writing"],"Hindi":["संज्ञा","विलोम शब्द","पठन"],"Mathematics":["Place Value","Addition","Subtraction","Tables"],"EVS":["Our Environment","Food","Water"],"GK":["India","Famous People","General Awareness"]},
+"Class 3":{"English":["Grammar","Comprehension","Vocabulary"],"Hindi":["व्याकरण","संज्ञा","सर्वनाम"],"Mathematics":["Multiplication","Division","Fractions"],"EVS":["Plants","Animals","Our Surroundings"],"Computer":["Parts of Computer","Input and Output"],"GK":["India","World","Sports"]},
+"Class 4":{"English":["Grammar","Comprehension","Writing"],"Hindi":["व्याकरण","विशेषण","क्रिया"],"Mathematics":["Large Numbers","Factors","Geometry"],"EVS":["Our Environment","Human Body","Resources"],"Computer":["Computer Basics","Keyboard","Internet"],"GK":["Science Facts","India","World"]},
+"Class 5":{"English":["Grammar","Reading","Creative Writing"],"Hindi":["व्याकरण","काल","वाक्य"],"Mathematics":["Fractions","Decimals","Measurement"],"EVS":["Plants and Animals","Health","Environment"],"Computer":["Operating System Basics","Internet","Coding Basics"],"GK":["India","World","Science"]},
+"Class 6":{"English":["Grammar","Literature","Writing"],"Hindi":["व्याकरण","वसंत","लेखन"],"Mathematics":["Integers","Fractions","Algebra","Geometry"],"Science":["Food","Materials","Living Organisms","Motion"],"Social Science":["History","Geography","Civics"],"Sanskrit":["शब्द परिचय","सरल वाक्य"],"Computer":["Computer Fundamentals","Internet","Programming Basics"]},
+"Class 7":{"English":["Grammar","Literature","Writing"],"Hindi":["व्याकरण","वसंत","लेखन"],"Mathematics":["Rational Numbers","Algebra","Geometry","Data Handling"],"Science":["Nutrition","Heat","Motion","Electric Current"],"Social Science":["History","Geography","Civics"],"Sanskrit":["व्याकरण","शब्द रूप","सरल अनुवाद"],"Computer":["Computer Networks","HTML Basics","Programming"]}
 };
-
-let selectedClass = "";
-let selectedSubject = "";
-
-const classList = document.getElementById("classList");
-
-classNames.forEach((name,index) => {
-    const card = document.createElement("div");
-    card.className = "card";
-    card.innerHTML = `
-        <span class="emoji">${emojis[index]}</span>
-        <h3>${name}</h3>
-        <p>Start Learning!</p>
-    `;
-    card.onclick = () => selectClass(name);
-    classList.appendChild(card);
-});
-
-function selectClass(name) {
-    selectedClass = name;
-    document.getElementById("classPage").style.display = "none";
-    document.getElementById("subjectPage").style.display = "block";
-    document.getElementById("topicPage").style.display = "none";
-
-    document.getElementById("classHeading").innerText =
-        "Welcome to " + name + "! 🎉";
-
-    const list = document.getElementById("subjectList");
-    list.innerHTML = "";
-
-    Object.keys(subjectData[name]).forEach(subject => {
-        const card = document.createElement("div");
-        card.className = "card";
-        card.innerHTML = `<span class="emoji">📘</span><h3>${subject}</h3>`;
-        card.onclick = () => selectSubject(subject);
-        list.appendChild(card);
-    });
-}
-
-function selectSubject(subject) {
-    selectedSubject = subject;
-
-    document.getElementById("subjectPage").style.display = "none";
-    document.getElementById("topicPage").style.display = "block";
-
-    document.getElementById("subjectHeading").innerText =
-        selectedClass + " • " + subject;
-
-    const list = document.getElementById("topicList");
-    list.innerHTML = "";
-
-    subjectData[selectedClass][subject].forEach(topic => {
-        const card = document.createElement("div");
-        card.className = "card";
-        card.innerHTML = `<span class="emoji">🌟</span><h3>${topic}</h3>`;
-        card.onclick = () => showLesson(topic);
-        list.appendChild(card);
-    });
-}
-
-function showClasses() {
-    document.getElementById("subjectPage").style.display = "none";
-    document.getElementById("classPage").style.display = "block";
-}
-
-function showSubjects() {
-    document.getElementById("topicPage").style.display = "none";
-    document.getElementById("subjectPage").style.display = "block";
-}
-function showLesson(topic) {
-    document.getElementById("topicPage").style.display = "none";
-    document.getElementById("lessonPage").style.display = "block";
-    document.getElementById("lessonTitle").innerText = topic;
-
-    const lessonContent = document.getElementById("lessonContent");
-
-    if (topic === "Alphabet A-Z") {
-        let html = "<h2>🌟 Learn Your ABC!</h2>";
-
-        alphabetLessons.forEach(item => {
-            html += `
-                <div style="display:inline-block;background:#fff1d6;
-                padding:15px;margin:8px;border-radius:18px;">
-                    <div style="font-size:65px;">${item[2]}</div>
-                    <h2>${item[0]} for ${item[1]}</h2>
-                    <button onclick="speakWord('${item[1]}')">
-                        🔊 Listen
-                    </button>
-                </div>
-            `;
-        });
-
-        lessonContent.innerHTML = html;
-    } else {
-        lessonContent.innerHTML = `
-            <h2>🌟 Let's Learn!</h2>
-            <p>You are learning: ${topic}</p>
-            <button onclick="speakWord('${topic}')">🔊 Listen</button>
-        `;
-    }
-}
-
-function speakWord(word) {
-    const speech = new SpeechSynthesisUtterance(word);
-    speech.lang = "en-IN";
-    speechSynthesis.cancel();
-    speechSynthesis.speak(speech);
-}
-function backToTopics() {
-    document.getElementById("lessonPage").style.display = "none";
-    document.getElementById("topicPage").style.display = "block";
-}
-</script>
-
-</body>
-</html>
+const alphabet=[["A","Apple","🍎"],["B","Ball","⚽"],["C","Cat","🐱"],["D","Dog","🐶"],["E","Elephant","🐘"],["F","Fish","🐟"],["G","Grapes","🍇"],["H","House","🏠"],["I","Ice cream","🍦"],["J","Jug","🫗"],["K","Kite","🪁"],["L","Lion","🦁"],["M","Mango","🥭"],["N","Nest","🪺"],["O","Orange","🍊"],["P","Parrot","🦜"],["Q","Queen","👑"],["R","Rabbit","🐰"],["S","Sun","☀️"],["T","Tiger","🐯"],["U","Umbrella","☂️"],["V","Van","🚐"],["W","Watch","⌚"],["X","Xylophone","🎼"],["Y","Yak","🐂"],["Z","Zebra","🦓"]];
+let selectedClass="",selectedSubject="",selectedTopic="";
+const $=id=>document.getElementById(id);
+classNames.forEach((name,i)=>{let d=document.createElement("div");d.className="card";d.innerHTML=`<span class="emoji">${classEmojis[i]}</span><h3>${name}</h3><p>Start Learning!</p>`;d.onclick=()=>selectClass(name);$("classList").appendChild(d)});
+function selectClass(name){selectedClass=name;$("classPage").style.display="none";$("subjectPage").style.display="block";$("topicPage").style.display="none";$("lessonPage").style.display="none";$("classHeading").textContent="Welcome to "+name+"! 🎉";$("subjectList").innerHTML="";Object.keys(subjects[name]).forEach(s=>{let d=document.createElement("div");d.className="card";d.innerHTML=`<span class="emoji">📘</span><h3>${s}</h3>`;d.onclick=()=>selectSubject(s);$("subjectList").appendChild(d)})}
+function selectSubject(s){selectedSubject=s;$("subjectPage").style.display="none";$("topicPage").style.display="block";$("subjectHeading").textContent=selectedClass+" • "+s;$("topicList").innerHTML="";subjects[selectedClass][s].forEach(t=>{let d=document.createElement("div");d.className="card";d.innerHTML=`<span class="emoji">🌟</span><h3>${t}</h3>`;d.onclick=()=>showLesson(t);$("topicList").appendChild(d)})}
+function showClasses(){$("subjectPage").style.display="none";$("classPage").style.display="block"}
+function showSubjects(){$("topicPage").style.display="none";$("subjectPage").style.display="block"}
+function backToTopics(){$("lessonPage").style.display="none";$("topicPage").style.display="block"}
+function speak(text){if(!("speechSynthesis" in window)){alert("Read aloud is not supported in this browser.");return}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(text);u.lang=/[\u0900-\u097F]/.test(text)?"hi-IN":"en-IN";u.rate=.88;speechSynthesis.speak(u)}
+function showLesson(topic){selectedTopic=topic;$("topicPage").style.display="none";$("lessonPage").style.display="block";$("lessonTitle").textContent=topic;let html="";
+if(topic==="Alphabet A-Z"){html='<p>Listen to each letter and its word.</p><div class="lesson-grid">'+alphabet.map(x=>`<div class="lesson-card"><div class="big">${x[2]}</div><h3>${x[0]} for ${x[1]}</h3><button onclick="speak('${x[0]} for ${x[1]}')">🔊 Listen</button></div>`).join("")+'</div>'}
+else if(topic==="Counting 1-20"||topic==="Counting 1-50"||topic==="Counting 1-100"||topic==="Number Recognition"){let max=topic.includes("20")?20:topic.includes("50")?50:100;html=`<p>Say the numbers aloud and practise counting in order.</p><div class="lesson-grid">${Array.from({length:max},(_,i)=>`<div class="lesson-card"><div class="big">${i+1}</div><button onclick="speak('${i+1}')">🔊 Listen</button></div>`).join("")}</div>`}
+else if(topic==="Colours"){let c=[["Red","🔴"],["Blue","🔵"],["Yellow","🟡"],["Green","🟢"],["Orange","🟠"],["Purple","🟣"],["Black","⚫"],["White","⚪"]];html='<div class="lesson-grid">'+c.map(x=>`<div class="lesson-card"><div class="big">${x[1]}</div><h3>${x[0]}</h3><button onclick="speak('${x[0]}')">🔊 Listen</button></div>`).join("")+'</div>'}
+else if(topic==="Shapes"||topic==="Basic Shapes"){let s=[["Circle","⚪"],["Square","🟦"],["Triangle","🔺"],["Rectangle","▭"],["Star","⭐"]];html='<div class="lesson-grid">'+s.map(x=>`<div class="lesson-card"><div class="big">${x[1]}</div><h3>${x[0]}</h3><button onclick="speak('${x[0]}')">🔊 Listen</button></div>`).join("")+'</div>'}
+else {let tips=lessonText(topic,selectedSubject);html=`<div class="lesson-text"><p><b>Let's learn about ${escapeHtml(topic)}.</b></p><p>${tips[0]}</p><h3>Remember these points</h3><ul>${tips[1].map(x=>`<li>${escapeHtml(x)}</li>`).join("")}</ul><p><b>Quick practice:</b> ${tips[2]}</p><button onclick="speak('${escapeJs(topic+". "+tips[0])}')">🔊 Read this lesson</button></div>`}
+$("lessonContent").innerHTML=html}
+function lessonText(topic,subject){let t=topic.toLowerCase();if(t.includes("addition"))return["Addition means putting two or more numbers together to find the total.",["The plus sign (+) is used for addition.","Start with the bigger number and count forward.","Example: 4 + 3 = 7."],"What is 5 + 2?"];
+if(t.includes("subtraction"))return["Subtraction means taking one number away from another.",["The minus sign (−) is used.","Count backwards to subtract small numbers.","Example: 8 − 3 = 5."],"What is 9 − 4?"];
+if(t.includes("fraction"))return["A fraction shows equal parts of a whole.",["The top number is called the numerator.","The bottom number is called the denominator.","One half is written as 1/2."],"Which is bigger: 1/2 or 1/4?"];
+if(t.includes("plant"))return["Plants are living things. They need air, water and sunlight to grow.",["Roots take in water from the soil.","The stem supports the plant.","Leaves help many plants make food."],"Name one thing a plant needs to grow.");
+if(t.includes("animal"))return["Animals are living things. They need food, water and a suitable place to live.",["Some animals live on land.","Some animals live in water.","Animals may eat plants, other animals, or both."],"Name an animal that lives in water.");
+if(t.includes("grammar")||t.includes("noun")||t.includes("संज्ञा"))return["Grammar helps us use words correctly to make clear sentences.",["A noun names a person, place, animal or thing.","A verb tells us about an action or state.","A sentence begins with a capital letter and ends with punctuation."],"Find the naming word in: The boy plays.");
+if(t.includes("water"))return["Water is important for people, plants and animals.",["We use water for drinking, cooking and cleaning.","Save water by closing taps.","Keep rivers and lakes clean."],"Tell one way to save water.");
+if(t.includes("computer")||t.includes("keyboard")||t.includes("internet")||t.includes("coding")||t.includes("programming"))return["A computer is an electronic machine that accepts input, processes information and gives output.",["A keyboard is an input device.","A monitor displays information.","Use the internet safely and ask a trusted adult for help."],"Name one input device.");
+if(t.includes("india"))return["India is a country in South Asia. New Delhi is its capital.",["The national flag has saffron, white and green bands.","The national animal is the tiger.","India has many languages, festivals and cultures."],"What is the capital of India?");
+return[`${topic} is an important topic in ${subject}. Read the heading, understand the main idea and connect it with examples from everyday life.`,["Read the topic slowly.","Notice important words and examples.","Explain the idea in your own words.","Practise a question and revise what you learned."],"Can you explain one thing you learned about this topic?"]}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function escapeJs(s){return String(s).replace(/\\/g,"\\\\").replace(/'/g,"\\'")}
+function saveNote(){let title=$("noteTitle").value.trim(),body=$("noteBody").value.trim();if(!title||!body){alert("Please enter a title and your note.");return}let a=JSON.parse(localStorage.getItem("asmNotes")||"[]");a.unshift({id:Date.now(),title,body,created:new Date().toLocaleString()});localStorage.setItem("asmNotes",JSON.stringify(a));$("noteTitle").value="";$("noteBody").value="";renderNotes()}
+function renderNotes(){let a=JSON.parse(localStorage.getItem("asmNotes")||"[]");$("noteList").innerHTML=a.length?a.map(n=>`<div class="note-item"><button onclick="deleteNote(${n.id})">Delete</button><b>${escapeHtml(n.title)}</b><p>${escapeHtml(n.body).replace(/\n/g,"<br>")}</p><small>${escapeHtml(n.created)}</small></div>`).join(""):"<p>No notes saved yet.</p>"}
+function deleteNote(id){let a=JSON.parse(localStorage.getItem("asmNotes")||"[]").filter(n=>n.id!==id);localStorage.setItem("asmNotes",JSON.stringify(a));renderNotes()}
+function renderProgress(){let a=JSON.parse(localStorage.getItem("studyMentorQuizResults")||"[]");$("progressText").textContent=a.length?`You have completed ${a.length} quiz attempt(s). Latest score: ${a[a.length-1].score} out of ${a[a.length-1].total}.`:"Your quiz results will appear here after you complete a quiz."}
+renderNotes();renderProgress();
+</script></body></html>
